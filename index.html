@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cakes 'N' Bakes — Chennai's Beloved Bakery Since 1986</title>
+  <meta name="description" content="Cakes 'N' Bakes at Nungambakkam, Chennai — crafting custom birthday cakes, Black Forest cakes, plum cakes, and pastries since 1986. Call +91 44 2827 7075." />
+  <meta property="og:title" content="Cakes 'N' Bakes — Chennai's Beloved Bakery Since 1986" />
+  <meta property="og:description" content="Handcrafted cakes and pastries in Nungambakkam, Chennai. Custom birthday cakes, Black Forest, plum cakes and more — since 1986." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,600&family=Lato:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    body {
+      overflow-x: hidden;
+      font-family: 'Lato', sans-serif;
+      font-weight: 400;
+      line-height: 1.7;
+      color: #3D1C02;
+      background: #FFF8F0;
+    }
+
+    /* ─── CSS Variables ─── */
+    :root {
+      --cream: #FFF8F0;
+      --offwhite: #FAF3E0;
+      --terracotta: #C1440E;
+      --terracotta-light: #E05E2B;
+      --brown: #3D1C02;
+      --brown-mid: #6B3A1F;
+      --gold: #D4A853;
+      --gold-light: #E8C87A;
+      --shadow: rgba(61,28,2,0.12);
+      --shadow-lg: rgba(61,28,2,0.22);
+    }
+
+    /* ─── Grain Texture Overlay ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.6;
+    }
+
+    /* ─── Navigation ─── */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 0 5%;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+    .nav.scrolled {
+      background: rgba(255,248,240,0.97);
+      box-shadow: 0 2px 24px var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--brown);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+    .nav-brand span {
+      display: block;
+      font-size: 0.62rem;
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-top: 1px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--brown);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--terracotta); }
+    .nav-cta {
+      background: var(--terracotta) !important;
+      color: #fff !important;
+      padding: 0.55rem 1.3rem !important;
+      border-radius: 2px !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--terracotta-light) !important; color: #fff !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      min-height: 44px;
+      min-width: 44px;
+      align-items: center;
+      justify-content: center;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--brown);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: rgba(255,248,240,0.98);
+      backdrop-filter: blur(12px);
+      z-index: 99;
+      padding: 1.5rem 5%;
+      box-shadow: 0 8px 32px var(--shadow);
+      border-top: 1px solid rgba(61,28,2,0.08);
+      transform: translateY(-20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .mobile-menu.open {
+      display: block;
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mobile-menu a {
+      display: block;
+      padding: 0.9rem 0;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brown);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(61,28,2,0.06);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--terracotta); }
+    .mobile-menu .mob-cta {
+      margin-top: 1rem;
+      display: inline-block;
+      background: var(--terracotta);
+      color: #fff !important;
+      padding: 0.8rem 2rem !important;
+      border-radius: 2px;
+      text-align: center;
+      width: 100%;
+      border-bottom: none !important;
+    }
+
+    /* ─── Hero ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 30% 60%, #F2D9C0 0%, #FFF0DC 40%, #FFF8F0 100%);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 80% 20%, rgba(193,68,14,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Big decorative year in background */
+    .hero-year {
+      position: absolute;
+      bottom: -2rem;
+      right: -1rem;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(8rem, 22vw, 22rem);
+      font-weight: 900;
+      color: rgba(61,28,2,0.045);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: -0.04em;
+    }
+
+    /* Decorative swoosh lines */
+    .hero-ornament {
+      position: absolute;
+      top: 15%;
+      left: 5%;
+      width: 120px;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 8rem 5% 5rem;
+      max-width: 860px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 1.4rem;
+    }
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--terracotta);
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--brown);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+    .hero-sub {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+      color: var(--brown-mid);
+      margin-bottom: 2.5rem;
+      line-height: 1.5;
+    }
+    .hero-divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 0 auto 2rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--terracotta);
+      color: #fff;
+      padding: 1rem 2.2rem;
+      border-radius: 2px;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      min-height: 52px;
+      transition: background 0.2s, transform 0.2s;
+      box-shadow: 0 4px 20px rgba(193,68,14,0.3);
+    }
+    .btn-primary:hover { background: var(--terracotta-light); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--brown);
+      padding: 1rem 2.2rem;
+      border-radius: 2px;
+      border: 1.5px solid var(--brown);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      min-height: 52px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { background: var(--brown); color: #fff; }
+
+    .hero-badges {
+      margin-top: 3rem;
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .hero-badge {
+      text-align: center;
+    }
+    .hero-badge strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      line-height: 1;
+    }
+    .hero-badge span {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brown-mid);
+    }
+    .badge-sep {
+      width: 1px;
+      height: 40px;
+      background: rgba(61,28,2,0.15);
+      align-self: center;
+    }
+
+    /* ─── Section Basics ─── */
+    section { position: relative; }
+    .section-pad { padding: 6rem 5%; }
+    .section-pad-sm { padding: 4rem 5%; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .section-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.7rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--brown);
+      margin-bottom: 1.2rem;
+    }
+    .section-desc {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--brown-mid);
+      max-width: 560px;
+      line-height: 1.75;
+    }
+    .gold-rule {
+      width: 48px;
+      height: 2px;
+      background: var(--gold);
+      margin: 1.2rem 0;
+    }
+
+    /* ─── Specialties ─── */
+    .specialties { background: var(--offwhite); }
+    .specialties-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    .spec-card {
+      background: var(--cream);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+    }
+    .spec-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px var(--shadow-lg);
+    }
+    .spec-img-wrap {
+      position: relative;
+      overflow: hidden;
+      height: 200px;
+    }
+    .spec-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .spec-card:hover .spec-img-wrap img { transform: scale(1.06); }
+    .spec-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(61,28,2,0.35) 100%);
+    }
+    .spec-body {
+      padding: 1.4rem 1.5rem 1.6rem;
+    }
+    .spec-icon {
+      font-size: 1.6rem;
+      margin-bottom: 0.6rem;
+    }
+    .spec-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 0.4rem;
+    }
+    .spec-desc {
+      font-size: 0.88rem;
+      color: var(--brown-mid);
+      line-height: 1.6;
+    }
+    .spec-tag {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    /* ─── About ─── */
+    .about { background: var(--cream); }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-text .section-desc { max-width: 100%; }
+    .about-quote {
+      margin: 2rem 0;
+      padding: 1.5rem 1.5rem 1.5rem 2rem;
+      border-left: 3px solid var(--gold);
+      background: var(--offwhite);
+      border-radius: 0 4px 4px 0;
+    }
+    .about-quote p {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--brown);
+      line-height: 1.6;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .about-stat {
+      text-align: center;
+      padding: 1.2rem;
+      background: var(--offwhite);
+      border-radius: 4px;
+    }
+    .about-stat strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      line-height: 1;
+    }
+    .about-stat span {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brown-mid);
+    }
+    .about-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 200px 200px;
+      gap: 12px;
+    }
+    .about-img {
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .about-img:first-child {
+      grid-column: 1 / -1;
+      height: 280px;
+    }
+    .about-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .about-img:hover img { transform: scale(1.04); }
+
+    /* ─── Testimonials ─── */
+    .testimonials { background: var(--brown); overflow: hidden; }
+    .testimonials .section-label { color: var(--gold-light); }
+    .testimonials .section-title { color: var(--cream); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    .testi-card {
+      background: rgba(255,248,240,0.06);
+      border: 1px solid rgba(255,248,240,0.12);
+      border-radius: 4px;
+      padding: 2.2rem;
+      position: relative;
+      transition: background 0.3s;
+    }
+    .testi-card:hover { background: rgba(255,248,240,0.1); }
+    .testi-quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      line-height: 0.8;
+      color: var(--terracotta);
+      opacity: 0.6;
+      margin-bottom: 0.5rem;
+    }
+    .testi-text {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: rgba(255,248,240,0.9);
+      margin-bottom: 1.5rem;
+    }
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .testi-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .testi-name {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+    }
+    .testi-stars {
+      font-size: 0.7rem;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    /* ─── Gallery ─── */
+    .gallery { background: var(--offwhite); }
+    .gallery-grid {
+      columns: 3;
+      column-gap: 12px;
+      margin-top: 3rem;
+    }
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 12px;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.04); }
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(61,28,2,0);
+      transition: background 0.3s;
+    }
+    .gallery-item:hover::after { background: rgba(61,28,2,0.15); }
+
+    /* ─── Contact ─── */
+    .contact { background: var(--cream); }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-info-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--terracotta);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      color: #fff;
+    }
+    .contact-item-text strong {
+      display: block;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.2rem;
+    }
+    .contact-item-text p,
+    .contact-item-text a {
+      font-size: 1rem;
+      color: var(--brown);
+      text-decoration: none;
+      line-height: 1.5;
+    }
+    .contact-item-text a:hover { color: var(--terracotta); text-decoration: underline; }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.4rem;
+    }
+    .hours-table td {
+      padding: 0.45rem 0;
+      font-size: 0.9rem;
+      color: var(--brown);
+      border-bottom: 1px solid rgba(61,28,2,0.06);
+    }
+    .hours-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .map-wrap {
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px var(--shadow);
+      height: 420px;
+    }
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .map-cta {
+      margin-top: 1.5rem;
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      background: var(--brown);
+      color: rgba(255,248,240,0.7);
+      padding: 3.5rem 5% 2rem;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255,248,240,0.08);
+    }
+    .footer-brand .nav-brand {
+      color: var(--cream);
+      font-size: 1.5rem;
+    }
+    .footer-brand .nav-brand span { color: var(--gold-light); }
+    .footer-brand p {
+      margin-top: 1rem;
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: rgba(255,248,240,0.6);
+    }
+    .footer-col h4 {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.6rem; }
+    .footer-col ul li a {
+      font-size: 0.9rem;
+      color: rgba(255,248,240,0.65);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      max-width: 1180px;
+      margin: 1.5rem auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: rgba(255,248,240,0.35);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .footer-bottom a {
+      color: rgba(255,248,240,0.5);
+      text-decoration: none;
+    }
+
+    /* ─── Animations ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-inner > * { animation: fadeUp 0.7s ease both; }
+    .hero-inner > *:nth-child(1) { animation-delay: 0.1s; }
+    .hero-inner > *:nth-child(2) { animation-delay: 0.2s; }
+    .hero-inner > *:nth-child(3) { animation-delay: 0.3s; }
+    .hero-inner > *:nth-child(4) { animation-delay: 0.35s; }
+    .hero-inner > *:nth-child(5) { animation-delay: 0.45s; }
+    .hero-inner > *:nth-child(6) { animation-delay: 0.6s; }
+
+    /* ─── Scroll Reveal ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 1024px) {
+      .specialties-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-inner { gap: 3rem; }
+      .contact-inner { gap: 3rem; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .section-pad { padding: 4rem 5%; }
+      .about-inner { grid-template-columns: 1fr; }
+      .about-images { display: none; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .contact-inner { grid-template-columns: 1fr; }
+      .map-wrap { height: 280px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .gallery-grid { columns: 2; }
+      .hero-badges { gap: 1rem; }
+      .badge-sep { display: none; }
+      .about-stats { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .specialties-grid { grid-template-columns: 1fr; }
+      .gallery-grid { columns: 1; }
+      .hero-title { font-size: 2.4rem; }
+      .hero-actions { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-outline { width: 100%; justify-content: center; }
+      .about-stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Navigation ─── -->
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="#home" class="nav-brand" aria-label="Cakes N Bakes Home">
+      Cakes 'N' Bakes
+      <span>Est. 1986 · Nungambakkam</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#specialties">Specialties</a></li>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="tel:+914428277075" class="nav-cta" aria-label="Call us">📞 Order Now</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+    <a href="#specialties" class="mob-link">Specialties</a>
+    <a href="#about" class="mob-link">Our Story</a>
+    <a href="#gallery" class="mob-link">Gallery</a>
+    <a href="#contact" class="mob-link">Contact</a>
+    <a href="tel:+914428277075" class="mob-cta" aria-label="Call to order">📞 Call to Order: +91 44 2827 7075</a>
+  </div>
+
+  <!-- ─── Hero ─── -->
+  <section class="hero" id="home">
+    <div class="hero-year" aria-hidden="true">1986</div>
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Nungambakkam · Chennai</p>
+      <h1 class="hero-title">
+        Chennai's <em>Beloved</em><br>Bakery Since 1986
+      </h1>
+      <div class="hero-divider"></div>
+      <p class="hero-sub">
+        Four decades of crafting joy — one cake at a time.<br>
+        From birthdays to weddings, we bake memories that last a lifetime.
+      </p>
+      <div class="hero-actions">
+        <a href="tel:+914428277075" class="btn-primary" aria-label="Call to order a cake">
+          📞 Call to Order
+        </a>
+        <a href="#specialties" class="btn-outline" aria-label="View our specialties">
+          Our Cakes ↓
+        </a>
+      </div>
+      <div class="hero-badges">
+        <div class="hero-badge">
+          <strong>40+</strong>
+          <span>Years Baking</span>
+        </div>
+        <div class="badge-sep" aria-hidden="true"></div>
+        <div class="hero-badge">
+          <strong>4.0★</strong>
+          <span>Customer Rating</span>
+        </div>
+        <div class="badge-sep" aria-hidden="true"></div>
+        <div class="hero-badge">
+          <strong>Daily</strong>
+          <span>10am – 10pm</span>
+        </div>
+        <div class="badge-sep" aria-hidden="true"></div>
+        <div class="hero-badge">
+          <strong>100%</strong>
+          <span>Made Fresh</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Specialties ─── -->
+  <section class="specialties section-pad" id="specialties">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">What We Bake</p>
+        <h2 class="section-title">Our Signature Creations</h2>
+        <div class="gold-rule"></div>
+        <p class="section-desc">Every item is crafted fresh daily with the finest ingredients — the same way we've done it since the day we opened our doors in 1986.</p>
+      </div>
+      <div class="specialties-grid">
+        <article class="spec-card reveal reveal-delay-1">
+          <div class="spec-img-wrap">
+            <img src="https://picsum.photos/seed/birthdaycake/600/400" alt="Custom Birthday Cakes" loading="lazy" />
+          </div>
+          <div class="spec-body">
+            <div class="spec-icon" aria-hidden="true">🎂</div>
+            <h3 class="spec-name">Custom Birthday Cakes</h3>
+            <p class="spec-desc">Designed exactly to your vision. We listen carefully and craft cakes that become the star of every celebration.</p>
+            <span class="spec-tag">Custom Orders Welcome</span>
+          </div>
+        </article>
+        <article class="spec-card reveal reveal-delay-2">
+          <div class="spec-img-wrap">
+            <img src="https://picsum.photos/seed/blackforest/600/400" alt="Black Forest Cake" loading="lazy" />
+          </div>
+          <div class="spec-body">
+            <div class="spec-icon" aria-hidden="true">🍒</div>
+            <h3 class="spec-name">Black Forest Cake</h3>
+            <p class="spec-desc">Our legendary Black Forest — layers of chocolate sponge, whipped cream, and cherries. A Chennai classic since 1986.</p>
+            <span class="spec-tag">Our Most Loved</span>
+          </div>
+        </article>
+        <article class="spec-card reveal reveal-delay-3">
+          <div class="spec-img-wrap">
+            <img src="https://picsum.photos/seed/cupcakes123/600/400" alt="Cupcakes" loading="lazy" />
+          </div>
+          <div class="spec-body">
+            <div class="spec-icon" aria-hidden="true">🧁</div>
+            <h3 class="spec-name">Cupcakes</h3>
+            <p class="spec-desc">Perfectly portioned, beautifully frosted cupcakes in flavours that delight both young and old. Ideal for parties.</p>
+            <span class="spec-tag">Party Favourite</span>
+          </div>
+        </article>
+        <article class="spec-card reveal reveal-delay-1">
+          <div class="spec-img-wrap">
+            <img src="https://picsum.photos/seed/plumcake/600/400" alt="Plum Cake" loading="lazy" />
+          </div>
+          <div class="spec-body">
+            <div class="spec-icon" aria-hidden="true">🍰</div>
+            <h3 class="spec-name">Plum Cake</h3>
+            <p class="spec-desc">Rich, moist, and full of fruits and spices. Our Christmas plum cake is a seasonal treasure worth waiting all year for.</p>
+            <span class="spec-tag">Seasonal Special</span>
+          </div>
+        </article>
+        <article class="spec-card reveal reveal-delay-2">
+          <div class="spec-img-wrap">
+            <img src="https://picsum.photos/seed/blackcurrant/600/400" alt="Black Currant Cake" loading="lazy" />
+          </div>
+          <div class="spec-body">
+            <div class="spec-icon" aria-hidden="true">🫐</div>
+            <h3 class="spec-name">Black Currant Cake</h3>
+            <p class="spec-desc">Tangy and sweet black currant with light vanilla cream on a soft sponge. A sophisticated favourite among our regulars.</p>
+            <span class="spec-tag">Customer Favourite</span>
+          </div>
+        </article>
+        <article class="spec-card reveal reveal-delay-3">
+          <div class="spec-img-wrap">
+            <img src="https://picsum.photos/seed/pastries456/600/400" alt="Pastries and Breads" loading="lazy" />
+          </div>
+          <div class="spec-body">
+            <div class="spec-icon" aria-hidden="true">🥐</div>
+            <h3 class="spec-name">Pastries &amp; Breads</h3>
+            <p class="spec-desc">From flaky puffs to soft rolls, our daily-baked pastries and breads bring the warmth of a true neighbourhood bakery.</p>
+            <span class="spec-tag">Baked Fresh Daily</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── About ─── -->
+  <section class="about section-pad" id="about">
+    <div class="container">
+      <div class="about-inner">
+        <div class="about-text">
+          <div class="reveal">
+            <p class="section-label">Our Story</p>
+            <h2 class="section-title">Forty Years of<br><em>Crafting Joy</em></h2>
+            <div class="gold-rule"></div>
+          </div>
+          <div class="reveal reveal-delay-1">
+            <p class="section-desc">
+              Since 1986, Cakes 'N' Bakes has been a Nungambakkam institution — a place where birthdays are made sweeter, weddings more memorable, and ordinary days a little more delicious.
+            </p>
+          </div>
+          <div class="about-quote reveal reveal-delay-2">
+            <p>"Since 1986, the quality of our cakes has never diminished. Affordable prices, genuine craft, and a love for the people of Chennai — that is our promise."</p>
+          </div>
+          <div class="reveal reveal-delay-3">
+            <p style="font-size:0.95rem; color:var(--brown-mid); line-height:1.8; margin-bottom:1.5rem;">
+              Tucked in the heart of Nungambakkam at 70 High Road — in the basement of the Belgium Consulate building — we've become more than a bakery. We're a memory. Generations of Chennai families have walked through our door for birthday cakes, Christmas plum cakes, and everything in between.
+            </p>
+          </div>
+          <div class="about-stats reveal">
+            <div class="about-stat">
+              <strong>1986</strong>
+              <span>Founded</span>
+            </div>
+            <div class="about-stat">
+              <strong>40+</strong>
+              <span>Years of Joy</span>
+            </div>
+            <div class="about-stat">
+              <strong>4.0★</strong>
+              <span>Rated</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-images reveal reveal-delay-2" aria-hidden="true">
+          <div class="about-img">
+            <img src="https://picsum.photos/seed/bakery-story/800/560" alt="Inside Cakes N Bakes bakery" loading="lazy" />
+          </div>
+          <div class="about-img">
+            <img src="https://picsum.photos/seed/baking-craft/400/300" alt="Freshly baked cakes" loading="lazy" />
+          </div>
+          <div class="about-img">
+            <img src="https://picsum.photos/seed/cake-decor/400/300" alt="Cake decoration" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Testimonials ─── -->
+  <section class="testimonials section-pad" id="testimonials">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Customers Love Us</p>
+        <h2 class="section-title">What Chennai Says</h2>
+        <div class="gold-rule"></div>
+      </div>
+      <div class="testimonials-grid">
+        <blockquote class="testi-card reveal reveal-delay-1">
+          <div class="testi-quote-mark" aria-hidden="true">"</div>
+          <p class="testi-text">Been coming here since childhood — the Black Forest cake is simply legendary. No one in Chennai does it like Cakes 'N' Bakes!</p>
+          <footer class="testi-author">
+            <div class="testi-avatar" aria-hidden="true">P</div>
+            <div>
+              <p class="testi-name">Priya S.</p>
+              <p class="testi-stars" aria-label="5 star rating">★★★★★</p>
+            </div>
+          </footer>
+        </blockquote>
+        <blockquote class="testi-card reveal reveal-delay-2">
+          <div class="testi-quote-mark" aria-hidden="true">"</div>
+          <p class="testi-text">They made our wedding cake exactly as we imagined. The team listened to every detail. Pure magic on our most special day!</p>
+          <footer class="testi-author">
+            <div class="testi-avatar" aria-hidden="true">R</div>
+            <div>
+              <p class="testi-name">Rajan &amp; Kavitha</p>
+              <p class="testi-stars" aria-label="5 star rating">★★★★★</p>
+            </div>
+          </footer>
+        </blockquote>
+        <blockquote class="testi-card reveal reveal-delay-3">
+          <div class="testi-quote-mark" aria-hidden="true">"</div>
+          <p class="testi-text">The plum cake at Christmas is something I wait for all year. The moment it's ready, I'm first in line. Thirty years and counting!</p>
+          <footer class="testi-author">
+            <div class="testi-avatar" aria-hidden="true">T</div>
+            <div>
+              <p class="testi-name">Thomas A.</p>
+              <p class="testi-stars" aria-label="5 star rating">★★★★★</p>
+            </div>
+          </footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Gallery ─── -->
+  <section class="gallery section-pad" id="gallery">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Our Creations</p>
+        <h2 class="section-title">From Our Oven</h2>
+        <div class="gold-rule"></div>
+        <p class="section-desc">A glimpse into the cakes and pastries we craft with love every single day.</p>
+      </div>
+      <div class="gallery-grid" role="list">
+        <div class="gallery-item" role="listitem">
+          <img src="https://picsum.photos/seed/gallery-cake-1/600/800" alt="Celebration cake creation" loading="lazy" />
+        </div>
+        <div class="gallery-item" role="listitem">
+          <img src="https://picsum.photos/seed/gallery-cake-2/600/500" alt="Birthday cake with decorations" loading="lazy" />
+        </div>
+        <div class="gallery-item" role="listitem">
+          <img src="https://picsum.photos/seed/gallery-cake-3/600/600" alt="Artisan pastries" loading="lazy" />
+        </div>
+        <div class="gallery-item" role="listitem">
+          <img src="https://picsum.photos/seed/gallery-cake-4/600/700" alt="Wedding cake tiers" loading="lazy" />
+        </div>
+        <div class="gallery-item" role="listitem">
+          <img src="https://picsum.photos/seed/gallery-cake-5/600/450" alt="Cupcake assortment" loading="lazy" />
+        </div>
+        <div class="gallery-item" role="listitem">
+          <img src="https://picsum.photos/seed/gallery-cake-6/600/650" alt="Fresh baked breads" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Contact ─── -->
+  <section class="contact section-pad" id="contact">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Find Us</p>
+        <h2 class="section-title">Visit the Bakery</h2>
+        <div class="gold-rule"></div>
+      </div>
+      <div class="contact-inner">
+        <div class="contact-info-block reveal">
+          <div class="contact-item">
+            <div class="contact-icon" aria-hidden="true">📞</div>
+            <div class="contact-item-text">
+              <strong>Phone</strong>
+              <p><a href="tel:+914428277075" aria-label="Call Cakes N Bakes">+91 44 2827 7075</a></p>
+              <p><a href="tel:+919025927501" aria-label="Call alternate number">+91 90259 27501</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon" aria-hidden="true">📍</div>
+            <div class="contact-item-text">
+              <strong>Address</strong>
+              <p>70, Nungambakkam High Road,<br>Nungambakkam, Chennai 600 034</p>
+              <p style="font-size:0.82rem;color:var(--terracotta);margin-top:0.3rem;">In the basement of Belgium Consulate building</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon" aria-hidden="true">🕙</div>
+            <div class="contact-item-text">
+              <strong>Hours</strong>
+              <table class="hours-table">
+                <tbody>
+                  <tr><td>Monday – Friday</td><td>10:00 AM – 10:00 PM</td></tr>
+                  <tr><td>Saturday</td><td>10:00 AM – 10:00 PM</td></tr>
+                  <tr><td>Sunday</td><td>10:00 AM – 10:00 PM</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="map-cta">
+            <a href="tel:+914428277075" class="btn-primary" aria-label="Call to place an order" style="display:inline-flex;gap:0.5rem;">
+              📞 Call to Place Your Order
+            </a>
+          </div>
+        </div>
+        <div class="map-wrap reveal reveal-delay-2">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.6978327218756!2d80.24396731482298!3d13.059756990786748!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5266080f85f0b3%3A0x48acc9474e7c0af5!2s70%2C%20Nungambakkam%20High%20Rd%2C%20Nungambakkam%2C%20Chennai%2C%20Tamil%20Nadu%20600034!5e0!3m2!1sen!2sin!4v1706000000000!5m2!1sen!2sin"
+            loading="lazy"
+            allowfullscreen
+            title="Cakes N Bakes location on Google Maps"
+            aria-label="Map showing Cakes N Bakes at 70 Nungambakkam High Road Chennai">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ─── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="nav-brand" aria-label="Back to top">
+          Cakes 'N' Bakes
+          <span>Est. 1986 · Nungambakkam, Chennai</span>
+        </a>
+        <p>For over forty years, we've been baking the moments that matter. Every cake carries the warmth of four decades of Chennai love.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#specialties">Our Specialties</a></li>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get In Touch</h4>
+        <ul>
+          <li><a href="tel:+914428277075" aria-label="Call main number">+91 44 2827 7075</a></li>
+          <li><a href="tel:+919025927501" aria-label="Call alternate number">+91 90259 27501</a></li>
+          <li style="color:rgba(255,248,240,0.45);font-size:0.85rem;padding-top:0.3rem;">70, Nungambakkam High Road,<br>Chennai 600 034</li>
+          <li style="color:rgba(255,248,240,0.45);font-size:0.85rem;padding-top:0.3rem;">Open Daily: 10am – 10pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Cakes 'N' Bakes, Chennai. All rights reserved.</span>
+      <span>Crafting joy since 1986 🎂</span>
+    </div>
+  </footer>
+
+  <script>
+    // ─── Sticky Nav ───
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ─── Hamburger Menu ───
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => {
+      const open = hamburger.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', open);
+      mobileMenu.classList.toggle('open', open);
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // ─── Smooth Scroll ───
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ─── Scroll Reveal ───
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
